@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Only Ski — Assistente Rapido Noleggio 26/27</title>
+    <style>
+        /* =========================================================
+           ONLY SKI 26/27 — DESIGN TOKENS (100% OFFLINE, ZERO CDN)
+        ========================================================= */
+        :root {
+            --bg-main: #0b1120;
+            --bg-card: #151f32;
+            --bg-input: #090e1a;
+            --bg-elevated: #1e293b;
+            --border: #2a3950;
+            --border-light: #3f5270;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #d4f019;
+            --accent-soft: rgba(212, 240, 25, 0.14);
+            --cyan: #22d3ee;
+            --cyan-soft: rgba(34, 211, 238, 0.14);
+            --red: #ef4444;
+            --red-bg: rgba(127, 29, 29, 0.58);
+            --orange: #f97316;
+            --orange-bg: rgba(124, 45, 18, 0.58);
+            --amber: #f59e0b;
+            --amber-bg: rgba(120, 53, 15, 0.52);
+            --green: #16a34a;
+            --blue: #2563eb;
+            --pink: #f472b6;
+            --radius: 14px;
+            --radius-sm: 10px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.45;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* =========================================================
+           HEADER & TABS PRINCIPALI
+        ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(11, 17, 32, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #0b1120;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            line-height: 1;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(212, 240, 25, 0.25);
+        }
+
+        .brand-logo span:first-child { font-size: 9px; letter-spacing: -1px; }
+        .brand-logo span:last-child { font-size: 11px; margin-top: 2px; }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .brand-text h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .brand-text p {
+            margin: 0;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .btn-reset {
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 9px 13px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-reset:active { transform: scale(0.96); }
+
+        .tabs-bar {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 14px 10px 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            padding: 11px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: #0b1120;
+            border-color: var(--accent);
+            box-shadow: 0 4px 14px rgba(212, 240, 25, 0.22);
+        }
+
+        /* =========================================================
+           LAYOUT & CARDS
+        ========================================================= */
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 14px 40px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--cyan);
+        }
+
+        /* =========================================================
+           FORM & INPUTS (OTTIMIZZATI PER POLLICE / ANDROID)
+        ========================================================= */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 11px 10px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(212, 240, 25, 0.25);
+        }
+
+        .pill-group {
+            display: grid;
+            gap: 7px;
+        }
+
+        .pill-group.cols-2 { grid-template-columns: 1fr 1fr; }
+        .pill-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .pill-group.cols-4 { grid-template-columns: repeat(2, 1fr); }
+
+        @media (min-width: 560px) {
+            .pill-group.cols-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .pill-btn {
+            background: var(--bg-input);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 6px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.12s ease;
+        }
+
+        .pill-btn small {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 500;
+            opacity: 0.82;
+            margin-top: 2px;
+        }
+
+        .pill-btn.active {
+            background: var(--accent-soft);
+            color: var(--text-main);
+            border: 2px solid var(--accent);
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 11px 12px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .checkbox-row input {
+            width: 19px;
+            height: 19px;
+            accent-color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           ALERTS & BADGES
+        ========================================================= */
+        .alerts-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .alert {
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            border: 1px solid;
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .alert strong {
+            display: block;
+            font-size: 0.77rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 2px;
+        }
+
+        .alert-red { background: var(--red-bg); border-color: var(--red); color: #fee2e2; }
+        .alert-red strong { color: #fca5a5; }
+        .alert-orange { background: var(--orange-bg); border-color: var(--orange); color: #ffedd5; }
+        .alert-orange strong { color: #fdba74; }
+        .alert-amber { background: var(--amber-bg); border-color: var(--amber); color: #fef3c7; }
+        .alert-amber strong { color: #fcd34d; }
+        .alert-info { background: rgba(30, 41, 59, 0.85); border-color: var(--border-light); color: #cbd5e1; }
+        .alert-info strong { color: var(--cyan); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .badge-accent { background: var(--accent); color: #0b1120; }
+        .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.45); }
+        .badge-express { background: rgba(212, 240, 25, 0.16); color: var(--accent); border: 1px solid rgba(212, 240, 25, 0.5); }
+        .badge-platino { background: rgba(99, 102, 241, 0.24); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.5); }
+        .badge-planibel { background: rgba(14, 165, 233, 0.2); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.45); }
+        .badge-all { background: rgba(148, 163, 184, 0.18); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
+        .badge-warn { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.55); }
+        .badge-pink { background: rgba(244, 114, 182, 0.18); color: #fbcfe8; border: 1px solid rgba(244, 114, 182, 0.45); }
+
+        /* Badge colore attacchi Snowboard */
+        .bind-verde { background: var(--green); color: #ffffff; }
+        .bind-arancione { background: #ea580c; color: #ffffff; }
+        .bind-blu { background: var(--blue); color: #ffffff; }
+
+        /* =========================================================
+           OUTPUT BLOCKS & MODELS
+        ========================================================= */
+        .output-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .output-grid {
+                grid-template-columns: 5fr 7fr;
+                align-items: start;
+            }
+        }
+
+        .big-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0 0 4px 0;
+        }
+
+        .sub-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .stat-box-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .stat-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+        }
+
+        .stat-box .k {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .stat-box .v {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .tier-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-top: 8px;
+        }
+
+        .tier-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .model-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+            max-height: 440px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .model-item {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+        }
+
+        .model-item.women {
+            border-color: rgba(244, 114, 182, 0.55);
+        }
+
+        .model-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .model-name {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .model-name .brand-accent { color: var(--accent); }
+
+        .model-note {
+            font-size: 0.77rem;
+            color: var(--text-muted);
+            margin: 5px 0 0 0;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .highlight-box {
+            background: var(--accent-soft);
+            border: 1px solid rgba(212, 240, 25, 0.5);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 0.82rem;
+        }
+
+        /* =========================================================
+           SEZIONE ESPANDIBILE: 7 STEP BANCO & PROTOCOLLO SCAMBI
+        ========================================================= */
+        details.guide-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        details.guide-box summary {
+            padding: 14px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        details.guide-box summary::-webkit-details-marker { display: none; }
+
+        details.guide-box summary::after {
+            content: '▼';
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            transition: transform 0.15s ease;
+        }
+
+        details.guide-box[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .guide-body {
+            padding: 0 14px 14px 14px;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        @media (min-width: 768px) {
+            .guide-body { grid-template-columns: 1fr 1fr; }
+        }
+
+        .guide-col h3 {
+            margin: 12px 0 6px 0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--cyan);
+        }
+
+        .guide-col ol, .guide-col ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .guide-col li { margin-bottom: 5px; }
+        .guide-col strong { color: #ffffff; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & TABS -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <span>▲▲▲</span>
+                    <span>SKI</span>
+                </div>
+                <div class="brand-text">
+                    <h1>Only Ski <em>26/27</em></h1>
+                    <p>Assistente Rapido Noleggio · La Thuile</p>
+                </div>
+            </div>
+            <button id="btn-reset" type="button" class="btn-reset">↺ Reset</button>
+        </div>
+        <nav class="tabs-bar" aria-label="Tipo attrezzatura">
+            <button id="tab-sci" type="button" class="tab-btn active" data-tab="sci">⛷️ SCI</button>
+            <button id="tab-snow" type="button" class="tab-btn" data-tab="snow">🏂 SNOWBOARD</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================
+             SCHEDA 1: SCI
+        ===================================================== -->
+        <div id="view-sci">
+            <section class="card" style="margin-bottom: 14px;">
+                <div class="grid-2" style="margin-bottom: 12px;">
+                    <div class="field">
+                        <label for="sci-eta" class="label">Età (anni)</label>
+                        <input id="sci-eta" type="number" min="3" max="99" value="30" inputmode="numeric">
+                    </div>
+                    <div class="field">
+                        <label for="sci-altezza" class="label">Altezza (cm)</label>
+                        <input id="sci-altezza" type="number" min="80" max="210" value="175" inputmode="numeric">
+                    </div>
+                </div>
+
+                <!-- SOLO SELETTORE MONDO POINT (14.0 - 34.0 MP) -->
+                <div class="field" style="margin-bottom: 12px;">
+                    <label for="sci-mp" class="label">Mondo Point (MP)</label>
+                    <select id="sci-mp"></select>
+                </div>
+
+                <div class="field" style="margin-bottom: 12px;">
+                    <span class="label">Livello Sciatore</span>
+                    <div class="pill-group cols-4">
+                        <button type="button" class="pill-btn sci-liv-btn" data-val="1">Liv. 1<small>Principiante</small></button>
+                        <button type="button" class="pill-btn sci-liv-btn active" data-val="2">Liv. 2<small>Intermedio</small></button>
+                        <button type="button" class="pill-btn sci-liv-btn" data-val="3">Liv. 3<small>Avanzato</small></button>
+                        <button type="button" class="pill-btn sci-liv-btn" data-val="3+">Liv. 3+<small>Esperto / Race</small></button>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 12px;">
+                    <div class="field">
+                        <span class="label">Sesso</span>
+                        <div class="pill-group cols-2">
+                            <button type="button" class="pill-btn sci-sesso-btn active" data-val="Uomo">Uomo</button>
+                            <button type="button" class="pill-btn sci-sesso-btn" data-val="Donna">Donna</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="sci-stile" class="label">Stile / Utilizzo</label>
+                        <select id="sci-stile">
+                            <option value="RC">Pista / Race Carving</option>
+                            <option value="SL">Slalom (SL)</option>
+                            <option value="GS">Gigante (GS)</option>
+                            <option value="AM">All Mountain</option>
+                            <option value="FR">Freeride</option>
+                            <option value="PK">Park / Freestyle</option>
+                            <option value="SA">Sci Alpinismo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label class="checkbox-row">
+                    <input id="sci-hf" type="checkbox">
+                    <span>Polpaccio grande / difficoltà calzata (consiglia <strong>Nordica HF</strong>)</span>
+                </label>
+            </section>
+
+            <!-- AVVISI DI SICUREZZA DINAMICI SCI -->
+            <section id="sci-alerts" class="alerts-stack" style="margin-bottom: 14px;"></section>
+
+            <!-- RISULTATI SCI -->
+            <section class="output-grid">
+                <article class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">1. Scarpone &amp; Flex</h2>
+                        <span id="sci-boot-badge" class="badge badge-cyan"></span>
+                    </div>
+                    <div id="sci-boot-out"></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">2. Sci, Lunghezza &amp; Modelli</h2>
+                        <span id="sci-len-badge" class="badge badge-accent"></span>
+                    </div>
+                    <div id="sci-ski-out"></div>
+                </article>
+            </section>
+        </div>
+
+        <!-- =====================================================
+             SCHEDA 2: SNOWBOARD
+        ===================================================== -->
+        <div id="view-snow" class="hidden">
+            <section class="card" style="margin-bottom: 14px;">
+                <div class="grid-2" style="margin-bottom: 12px;">
+                    <div class="field">
+                        <label for="sb-eta" class="label">Età (anni)</label>
+                        <input id="sb-eta" type="number" min="4" max="99" value="25" inputmode="numeric">
+                    </div>
+                    <div class="field">
+                        <label for="sb-altezza" class="label">Altezza (cm)</label>
+                        <input id="sb-altezza" type="number" min="90" max="210" value="175" inputmode="numeric">
+                    </div>
+                </div>
+
+                <!-- SOLO SELETTORE MONDO POINT (17.0 - 32.0 MP) -->
+                <div class="field" style="margin-bottom: 12px;">
+                    <label for="sb-mp" class="label">Mondo Point (MP)</label>
+                    <select id="sb-mp"></select>
+                </div>
+
+                <div class="field" style="margin-bottom: 12px;">
+                    <span class="label">Livello Snowboarder</span>
+                    <div class="pill-group cols-3">
+                        <button type="button" class="pill-btn sb-liv-btn" data-val="1">Principiante</button>
+                        <button type="button" class="pill-btn sb-liv-btn active" data-val="2">Intermedio</button>
+                        <button type="button" class="pill-btn sb-liv-btn" data-val="3">Avanzato</button>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="sb-stile" class="label">Stile</label>
+                        <select id="sb-stile">
+                            <option value="ALL">Pista / All-Mountain</option>
+                            <option value="PARK">Park / Freestyle</option>
+                            <option value="FR">Freeride</option>
+                            <option value="SPLIT">Splitboard (Alpinismo)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="sb-stance" class="label">Posizione piedi</label>
+                        <select id="sb-stance">
+                            <option value="TWIN">Non so (Twin-tip)</option>
+                            <option value="REG">Regular (sx avanti)</option>
+                            <option value="GOOFY">Goofy (dx avanti)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AVVISI SNOWBOARD -->
+            <section id="sb-alerts" class="alerts-stack" style="margin-bottom: 14px;"></section>
+
+            <!-- RISULTATI SNOWBOARD -->
+            <section class="output-grid">
+                <article class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">1. Scarpone, Attacchi &amp; Angoli</h2>
+                        <span id="sb-boot-badge" class="badge badge-cyan"></span>
+                    </div>
+                    <div id="sb-boot-out"></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">2. Tavola &amp; Lunghezza</h2>
+                        <span id="sb-len-badge" class="badge badge-accent"></span>
+                    </div>
+                    <div id="sb-board-out"></div>
+                </article>
+            </section>
+        </div>
+
+        <!-- =====================================================
+             PROMEMORIA ESPANDIBILE: 7 STEP BANCO & PROTOCOLLO SCAMBI
+        ===================================================== -->
+        <details class="guide-box">
+            <summary>📋 Promemoria Lampo: 7 Step Banco &amp; Protocollo Scambi</summary>
+            <div class="guide-body">
+                <div class="guide-col">
+                    <h3>7 Step Regolazione Sci al Banco</h3>
+                    <ol>
+                        <li>Effettua il <strong>Login</strong> nella postazione.</li>
+                        <li>Spara il barcode check-in e registra <strong>sempre prima lo SCI, poi lo SCARPONE</strong>.</li>
+                        <li>Leggi i <strong>mm dello scafo</strong> sul fianco/suola (mai usare il Mondo Point: cambia tra brand).</li>
+                        <li>Regola puntale e talloniera sulla slitta sui mm dello scafo.</li>
+                        <li>Inserisci lo scarpone e <strong>verifica sempre la SPINTA</strong> sulla talloniera.</li>
+                        <li>Imposta il valore <strong>DIN (Z)</strong> calcolato dal sistema <strong>identico su puntale e talloniera</strong>.</li>
+                        <li>Stampa l'etichetta per il cliente ed esegui il <strong>Logout</strong>.</li>
+                    </ol>
+                    <p style="margin-top:8px;"><strong>Modifica DIN su richiesta:</strong> solo dopo aver avvisato dei rischi, fatto <strong>firmare il bigliettino check-in</strong> e annotato nelle <strong>note SR</strong>.</p>
+                </div>
+                <div class="guide-col">
+                    <h3>Protocollo Scambi &amp; Rapporto Cliente</h3>
+                    <ul>
+                        <li><strong>Prevenzione alla consegna:</strong> mostra il codice univoco, consegna il tagliandino (noleggio grande) o fai fare una <strong>foto al codice</strong> (Express). A gruppi/famiglie assegna <strong>colori diversi</strong>.</li>
+                        <li><strong>Privacy:</strong> <strong>MAI</strong> rivelare nome o dati dell'altro cliente coinvolto.</li>
+                        <li><strong>Cliente senza sci (Caso 1):</strong> digli di non prendere sci altrui; controlla SR, avvisa <strong>Polizia piste</strong> e scrivi sul <strong>gruppo "Scambi"</strong>. All'arrivo registra documento (senza trattenerlo), spiega le penali (<strong>100%</strong> se non assicurato o Platino/Diamante; <strong>25%</strong> se assicurato) e aggiungi il nuovo paio come <strong>EXTRA</strong> (mai fare il cambio sull'articolo perso).</li>
+                        <li><strong>Scambio al rientro (Caso 2):</strong> metti da parte lo sci, annota su SR di entrambi. Sci Only Ski → chiama subito l'altro cliente spiegando il rischio sicurezza. Altro negozio → chiamalo. Privato → Polizia.</li>
+                        <li><strong>Denuncia (La Thuile):</strong> Polizia piste a monte della funivia o Carabinieri in paese. Coinvolgi sempre un responsabile nei casi complessi.</li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================================
+            // 1. DATABASE MODELLI SCI (CON BADGE SEDE INFORMATIVI)
+            // =========================================================================
+            const SKI_MODELS = [
+                // EASY
+                { brand: 'Head', name: 'Easy Joy', tier: 'EASY', styles: ['RC'], women: true, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Linea donna principianti, leggero e maneggevole.' },
+
+                // PERFORMANCE
+                { brand: 'Salomon', name: 'S/MAX 06', tier: 'PERFORMANCE', styles: ['RC'], women: false, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Modello stagioni passate, polivalente.' },
+                { brand: 'Völkl', name: 'Flair 76', tier: 'PERFORMANCE', styles: ['RC'], women: true, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Linea donna Performance.' },
+                { brand: 'Atomic', name: 'Cloud C9', tier: 'PERFORMANCE', styles: ['RC'], women: true, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Linea donna, ponte ideale da intermedio ad avanzato.' },
+                { brand: 'Head', name: 'Supershape (E-Magnum / E-Speed / E-Original / E-Rally)', tier: 'PERFORMANCE', styles: ['RC', 'SL', 'GS', 'AM'], women: false, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Livello medio/alto — Magnum verde, Speed giallo, Original bianco, Rally rosso.' },
+
+                // TOP
+                { brand: 'Nordica', name: 'Spitfire Ti 70 · GSC · SLC', tier: 'TOP', styles: ['RC', 'GS', 'SL'], women: false, badges: [{ text: 'SL/GS datati al Planibel', cls: 'badge-planibel' }], note: 'Costruzione solo legno: stabili ma più gestibili.' },
+                { brand: 'Atomic', name: 'Redster 5 / 7', tier: 'TOP', styles: ['RC'], women: false, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Numeri inferiori al 9 = più leggeri e facili.' },
+                { brand: 'Head', name: 'Rebels E-GSR · E-SLR', tier: 'TOP', styles: ['GS', 'SL', 'RC'], women: false, badges: [{ text: 'SL/GS datati al Planibel', cls: 'badge-planibel' }], note: 'Legno e metallo senza graphene.' },
+                { brand: 'Völkl', name: 'Flair SC', tier: 'TOP', styles: ['SL', 'RC'], women: true, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Slalom carver linea donna.' },
+                { brand: 'Salomon', name: 'S/MAX 8 / 10 / 12', tier: 'TOP', styles: ['RC'], women: false, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Edge Amplifier; S/MAX 10 aggiunge strato in titanal.' },
+
+                // PLATINO
+                { brand: 'Nordica', name: 'Multigara DC 68 / 74 · Multipista DC 80', tier: 'PLATINO', styles: ['RC', 'AM'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Race carving polivalenti (1 strato titanal + Pulse Core).' },
+                { brand: 'Nordica', name: 'Belle SL DC / DC 72', tier: 'PLATINO', styles: ['SL', 'RC'], women: true, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'SL DC prestante/leggero; DC 72 più morbido e rilassato.' },
+                { brand: 'Atomic', name: 'Redster G8 / S8 (Revoshock C) · Q9', tier: 'PLATINO', styles: ['GS', 'SL', 'AM', 'RC'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'G8/S8 più accessibili di G9/S9; Q9 all-mountain senza titanal.' },
+                { brand: 'Atomic', name: 'Cloud C12', tier: 'PLATINO', styles: ['RC'], women: true, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Stabile e preciso, facilita l\'inizio curva.' },
+                { brand: 'Kästle', name: 'RX 9 · M9 76 / 82', tier: 'PLATINO', styles: ['RC', 'AM'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Oblò Hollowtech 2.0, agile e preciso.' },
+                { brand: 'Kästle', name: 'Terra Wave 74 / Quartz 72', tier: 'PLATINO', styles: ['RC'], women: true, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Wave 74 più strutturato; Quartz 72 leggero e versatile.' },
+                { brand: 'Head', name: 'Rebels E-Race · E-SL', tier: 'PLATINO', styles: ['RC', 'SL'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Senza scritta "Pro", nucleo più sottile + EMC.' },
+                { brand: 'Völkl', name: 'Racetiger GS/RC/MC (rossi) · SL/SC (gialli) · Peregrine 72', tier: 'PLATINO', styles: ['GS', 'RC', 'SL'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Völkl si ferma al Platino. Peregrine 72 = ex Deacon.' },
+                { brand: 'Salomon', name: 'Equipe GS 10 / SL 10 · Addikt Pro 66 / 76', tier: 'PLATINO', styles: ['GS', 'SL', 'RC'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Equipe 10 blu come i Pro: CONTROLLA LA CODA. Addikt agile e giocoso.' },
+
+                // DIAMANTE
+                { brand: 'Nordica', name: 'Dobermann GSR / SLR / Multigara / Multipista', tier: 'DIAMANTE', styles: ['GS', 'SL', 'RC'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Doppio titanal Double Core, molto impegnativi.' },
+                { brand: 'Atomic', name: 'Redster G9/S9 (rosso/rosa) · X9 (azzurro/verde) · Q9.8', tier: 'DIAMANTE', styles: ['GS', 'SL', 'RC', 'AM'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Revoshock S racing; Q9.8 all-mountain con titanal.' },
+                { brand: 'Atomic', name: 'Cloud C14 / Q14', tier: 'DIAMANTE', styles: ['RC', 'AM'], women: true, badges: [{ text: 'Solo Express', cls: 'badge-express' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Top donna: costruzione Redster 9 con materiali più leggeri.' },
+                { brand: 'Kästle', name: 'RX 12 GS / SL · MX 74 / 88', tier: 'DIAMANTE', styles: ['GS', 'SL', 'RC', 'AM'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Doppio titanal + Hollowtech Race / Evo.' },
+                { brand: 'Head', name: 'Rebels E-Speed / E-SL / E-Race Pro', tier: 'DIAMANTE', styles: ['GS', 'SL', 'RC'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Doppio titanal + graphene + EMC. Rendono ad alte velocità.' },
+                { brand: 'Salomon', name: 'Equipe GS Pro / SL Pro', tier: 'DIAMANTE', styles: ['GS', 'SL'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Quasi da gara. CONTROLLA scritta "Pro" in coda.' },
+                { brand: 'Stöckli', name: 'WRT / WRT Pro · Laser (GS/SL/SC/CX/SX/MX) · Montero AR', tier: 'DIAMANTE', styles: ['GS', 'SL', 'RC', 'AM'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }, { text: 'Non assicurabile', cls: 'badge-warn' }], note: 'Top svizzero. Laser MX = donna. WRT Pro solo se ottima forma fisica.' },
+
+                // SPECIALITA'
+                { brand: 'Atomic', name: 'Maverick 88 / 96 / 105', tier: 'SPECIALTY', styles: ['AM', 'FR'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }], note: 'All-Mountain / Freeride con spatola HRZN 3D.' },
+                { brand: 'Kästle', name: 'Sublime 88', tier: 'SPECIALTY', styles: ['AM'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }], note: 'All-Mountain doppio titanal + Hollowtech 2.0.' },
+                { brand: 'Völkl', name: 'Kendo 88 / Kenja 88 (donna) · Mantra M6 96', tier: 'SPECIALTY', styles: ['AM'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }], note: 'Ottimi su neve mossa/primaverile e stabili sul duro.' },
+                { brand: 'Salomon', name: 'Stance 86 / 96', tier: 'SPECIALTY', styles: ['AM'], women: false, badges: [{ text: 'Express + sel. Planibel', cls: 'badge-platino' }], note: 'All-Mountain Powerflex Ti.' },
+                { brand: 'Kästle', name: 'Paragon 101 / 107', tier: 'SPECIALTY', styles: ['FR'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }], note: 'Freeride strutturato per pendii ampi e crosta.' },
+                { brand: 'Salomon', name: 'QST 106 / QST X 116', tier: 'SPECIALTY', styles: ['FR'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }], note: '106 versatile; 116 specifico neve fresca profonda.' },
+                { brand: 'Völkl', name: 'Mantra (> 96 mm)', tier: 'SPECIALTY', styles: ['FR'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }], note: 'Freeride avanzato.' },
+                { brand: 'Head', name: 'Oblivion 79', tier: 'SPECIALTY', styles: ['PK'], women: false, badges: [{ text: 'Tutte le sedi', cls: 'badge-all' }], note: 'Morbido e divertente per salti in park e trick.' },
+                { brand: 'Blizzard / Nordica / Scott / Völkl', name: 'Zero G 88–96 · Unlimited DC 88–94 · Super Guide 88/88R · Rise 80/82/88/96', tier: 'SPECIALTY', styles: ['SA'], women: false, badges: [{ text: 'Solo Express', cls: 'badge-express' }], note: 'Sempre con pelli dedicate per misura/larghezza + attacco pin.' }
+            ];
+
+            const CAPITA_MODELS = [
+                { name: 'Capita D.O.A.', styles: ['ALL', 'PARK'], spec: 'True Twin · Flex 5.5', note: 'All-mountain pista e park, la più apprezzata.' },
+                { name: 'Capita Ultrafear', styles: ['PARK'], spec: 'True Twin · Flex 5.5', note: 'Jib e park, pop e tolleranza nei trick.' },
+                { name: 'Capita Mercury', styles: ['ALL', 'FR'], spec: 'Direzionale · Flex 6.5', note: 'All-mountain versatile con accento neve fresca.' },
+                { name: 'Capita Black Snowboard of Death', styles: ['FR'], spec: 'Direzionale · Flex 6.5', note: 'Freeride energico con inserti in carbonio.' },
+                { name: 'Capita Aeronaut', styles: ['ALL', 'PARK', 'FR'], spec: 'Direzionale · Flex 6', note: 'Pro model Arthur Longo: velocità e salti (side hits).' },
+                { name: 'Capita The Navigator', styles: ['FR', 'ALL'], spec: 'Direzionale Tapered', note: 'Ottimo galleggiamento in neve fresca (anche versione Splitboard).' }
+            ];
+
+            // =========================================================================
+            // 2. STATO APPLICAZIONE
+            // =========================================================================
+            const state = {
+                tab: 'sci',
+                sci: { eta: 30, altezza: 175, mp: '26.5', livello: '2', sesso: 'Uomo', stile: 'RC', hf: false },
+                sb: { eta: 25, altezza: 175, mp: '26.5', livello: '2', stile: 'ALL', stance: 'TWIN' }
+            };
+
+            function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+            function populateMpSelector(mpEl, minMp, maxMp, defMp) {
+                mpEl.innerHTML = '';
+                for (let v = minMp; v <= maxMp + 0.001; v += 0.5) {
+                    const k = v.toFixed(1);
+                    const opt = document.createElement('option');
+                    opt.value = k;
+                    opt.textContent = `${k} MP`;
+                    mpEl.appendChild(opt);
+                }
+                mpEl.value = defMp;
+            }
+
+            // =========================================================================
+            // 3. LOGICA & RENDER SCHEDA SCI
+            // =========================================================================
+            function filterSkiModels(tiers, styles, isDonna) {
+                const list = SKI_MODELS.filter(m =>
+                    tiers.includes(m.tier) && m.styles.some(st => styles.includes(st))
+                );
+                if (isDonna) {
+                    return list.sort((a, b) => (b.women ? 1 : 0) - (a.women ? 1 : 0));
+                }
+                return list.filter(m => !m.women);
+            }
+
+            function renderSci() {
+                const s = state.sci;
+                const eta = clamp(parseInt(s.eta, 10) || 30, 3, 99);
+                const alt = clamp(parseInt(s.altezza, 10) || 175, 80, 210);
+                const mp = parseFloat(s.mp) || 26.5;
+                const mpKey = mp.toFixed(1);
+                const isDonna = s.sesso === 'Donna';
+
+                // AVVISI DI SICUREZZA DINAMICI
+                const alerts = [];
+                if (mp >= 22.0 && mp <= 27.5) {
+                    alerts.push({
+                        cls: 'alert-red',
+                        title: '⚠️ ALLERTA ZONA CRITICA ADULTO/BAMBINO (22.0 – 27.5 MP)',
+                        text: 'Mai abbinare uno scarpone adulto ad un attacco bambino o viceversa, anche se sembrano agganciarsi! Massima attenzione con attrezzatura propria del cliente.'
+                    });
+                }
+                if (s.stile === 'SA' || s.stile === 'FR') {
+                    alerts.push({
+                        cls: 'alert-orange',
+                        title: '⚠️ Obbligo Attacchi PIN / MN & Kit Valanga',
+                        text: 'Scarponi da sci alpinismo compatibili SOLO con attacchi PIN o Multi Norm (MN, lasciare ~1 mm tra suola e piastrina). Kit Valanga OBBLIGATORIO (ARTVA sotto almeno uno strato di vestiti, pala, sonda).'
+                    });
+                }
+                alerts.push({
+                    cls: 'alert-info',
+                    title: 'ℹ️ Promemoria GripWalk & Regolazione Banco',
+                    text: 'Suola piatta (ISO 5355) su attacco GripWalk = OK · Suola GripWalk su attacco tradizionale = VIETATO. Al banco: prima SCI poi SCARPONE · leggi mm scafo (non MP) · verifica SPINTA e DIN identico.'
+                });
+
+                document.getElementById('sci-alerts').innerHTML = alerts.map(a =>
+                    `<div class="alert ${a.cls}"><strong>${a.title}</strong>${a.text}</div>`
+                ).join('');
+
+                // 1) SCARPONE CONSIGLIATO
+                const isBabyBoot = (alt <= 130 || mp <= 22.0);
+                const isJuniorBoot = !isBabyBoot && ((alt <= 160 && mp <= 26.5) || (mp >= 22.5 && mp <= 26.5 && eta < 14));
+
+                let bootCat = '', bootFlex = '', bootRange = '', bootSub = '', showHF = false, skialpModels = false;
+
+                if (s.stile === 'SA' && !isBabyBoot && !isJuniorBoot) {
+                    bootCat = 'Scarpone da Sci Alpinismo';
+                    bootRange = '23.0 – 30.5 MP';
+                    bootFlex = 'Leggero con sgancio salita';
+                    bootSub = 'Solo su attacchi PIN da alpinismo o Multi Norm (MN).';
+                    skialpModels = true;
+                } else if (isBabyBoot) {
+                    bootCat = 'Scarpone BABY';
+                    bootRange = '14 – 22 MP (EU 24–34)';
+                    bootFlex = 'Morbido bambino';
+                    bootSub = 'Abbinamento: Sci Baby (verificare attacco nelle taglie di confine).';
+                } else if (isJuniorBoot) {
+                    bootCat = 'Scarpone JUNIOR';
+                    bootRange = '22.5 – 27.5 MP (EU 35–42)';
+                    bootFlex = 'Progressivo Junior';
+                    bootSub = 'Abbinamento: Sci Junior / Junior Race.';
+                } else if (s.livello === '1') {
+                    bootCat = 'Scarpone SPECIAL';
+                    bootRange = '22 – 34 MP';
+                    bootFlex = isDonna ? 'Donna: Flex 65 – 90' : 'Uomo: Flex 85 – 95';
+                    bootSub = 'Abbinamento: Sci Easy Carving (NO Liv. 3 o sci Top).';
+                    showHF = s.hf;
+                } else if (s.livello === '2') {
+                    bootCat = 'Scarpone TOP';
+                    bootRange = '22 – 34 MP';
+                    bootFlex = isDonna ? 'Donna: Flex 75 – 90' : 'Uomo: Flex 90 – 100';
+                    bootSub = 'Abbinamento: Sci Performance (Scarpone Special solo su richiesta).';
+                    showHF = s.hf;
+                } else {
+                    bootCat = 'Scarpone TOP (NO Special)';
+                    bootRange = '22 – 34 MP';
+                    bootFlex = isDonna ? 'Donna: Flex 85 – 110' : 'Uomo: Flex 100 – 130';
+                    bootSub = s.livello === '3+'
+                        ? 'Abbinamento: Sci Platino / Diamante (prediligere flex alto).'
+                        : 'Abbinamento: Sci Top / Platino.';
+                }
+
+                document.getElementById('sci-boot-badge').textContent = `${mpKey} MP`;
+                let bootHtml = `
+                    <div class="big-title">${bootCat}</div>
+                    <p class="sub-text">${bootSub}</p>
+                    <div class="stat-box-grid">
+                        <div class="stat-box"><div class="k">Flex di riferimento</div><div class="v">${bootFlex}</div></div>
+                        <div class="stat-box"><div class="k">Range misura</div><div class="v" style="color:#f8fafc;">${bootRange}</div></div>
+                    </div>
+                `;
+                if (showHF) {
+                    bootHtml += `
+                        <div class="highlight-box">
+                            <span class="badge badge-accent" style="margin-bottom:4px;">COMFORT CONSIGLIATO</span><br>
+                            <strong>NORDICA HF (Calzata Posteriore)</strong> — ideale per polpacci grandi, piedi problematici o difficoltà ad infilare/chiudere lo scarpone.
+                        </div>
+                    `;
+                }
+                if (skialpModels) {
+                    bootHtml += `
+                        <div class="tier-box">
+                            <div class="label">Modelli Sci Alpinismo</div>
+                            <div style="font-size:0.86rem;font-weight:800;margin-top:4px;">Tecnica Zero G Tour · Scott Orbit · Dalbello Lupo</div>
+                        </div>
+                    `;
+                }
+                document.getElementById('sci-boot-out').innerHTML = bootHtml;
+
+                // 2) SCI, LUNGHEZZA & MODELLI
+                const isBabySki = (alt <= 130);
+                const isJuniorSki = (!isBabySki && alt <= 160 && mp <= 26.5);
+                const isAdv = (s.livello === '3' || s.livello === '3+');
+
+                let lenText = '', skiHtml = '', models = [];
+
+                if (isBabySki) {
+                    const minL = clamp(s.livello === '1' ? alt - 20 : alt - 10, 70, 119);
+                    const maxL = clamp(s.livello === '1' ? alt - 15 : alt - 5, 70, 119);
+                    lenText = `${minL} – ${maxL} cm`;
+                    skiHtml = `
+                        <div class="big-title">Sci BABY (70–119 cm)</div>
+                        <div class="badges-row"><span class="badge badge-all">Tutte le sedi</span></div>
+                        <p class="sub-text" style="margin-top:8px;">Altezza ≤ 130 cm · ${s.livello === '1' ? 'Principiante: -15 / -20 cm.' : 'Intermedio/Avanzato: -5 / -10 cm.'}</p>
+                    `;
+                } else if (isJuniorSki) {
+                    const minL = clamp(s.livello === '1' ? alt - 20 : alt - 10, 120, 160);
+                    const maxL = clamp(s.livello === '1' ? alt - 15 : alt - 5, 120, 160);
+                    lenText = `${minL} – ${maxL} cm`;
+                    skiHtml = `
+                        <div class="big-title">Sci JUNIOR (120–160 cm)</div>
+                        <div class="badges-row"><span class="badge badge-all">Tutte le sedi</span></div>
+                        <p class="sub-text" style="margin-top:8px;">Bambini fino a 160 cm e scarpone ≤ 26.5 MP. (Se &gt; 160 cm o MP &gt; 26.5 passare a sci adulto).</p>
+                    `;
+                    if (isAdv) {
+                        const rMin = clamp(alt - 10, 120, 160);
+                        const rMax = clamp(alt, 120, 160);
+                        skiHtml += `
+                            <div class="tier-box">
+                                <div class="tier-header">
+                                    <strong>Opzione Esperti: SCI JUNIOR RACE (${rMin}–${rMax} cm)</strong>
+                                    <span class="badge badge-all">Tutte le sedi</span>
+                                </div>
+                                <p class="sub-text">Da 0 a -10 cm. Struttura più rigida: SOLO per bambini esperti (Liv. 3 / 3+).</p>
+                            </div>
+                        `;
+                    }
+                } else if (s.livello === '1') {
+                    lenText = `${alt - 20} – ${alt - 15} cm`;
+                    skiHtml = `
+                        <div class="big-title">EASY CARVING</div>
+                        <div class="badges-row"><span class="badge badge-all">Tutte le sedi</span></div>
+                        <p class="sub-text" style="margin-top:8px;">Anima in schiuma poliuretanica (-15 / -20 cm). Leggeri, facilitano lo spazzaneve.</p>
+                    `;
+                    models = filterSkiModels(['EASY'], ['RC'], isDonna);
+                } else if (s.livello === '2') {
+                    lenText = `${alt - 10} cm`;
+                    skiHtml = `
+                        <div class="big-title">PERFORMANCE CARVING</div>
+                        <div class="badges-row"><span class="badge badge-all">Tutte le sedi</span></div>
+                        <p class="sub-text" style="margin-top:8px;">Schiuma + legno (-10 cm). Se chiede più tecnica si può valutare un <strong>TOP</strong> (chiedere al responsabile).</p>
+                    `;
+                    models = filterSkiModels(['PERFORMANCE'], [s.stile, 'RC'], isDonna);
+                } else {
+                    // ADULTO LIV. 3 o 3+
+                    if (s.stile === 'SL') lenText = `${alt - 20} – ${alt - 15} cm (SL)`;
+                    else if (s.stile === 'GS') lenText = `${alt} – ${alt + 5} cm (GS)`;
+                    else if (s.stile === 'FR') lenText = `${alt} – ${alt + 5} cm (Freeride)`;
+                    else if (s.stile === 'AM') lenText = `${alt - 10} – ${alt - 5} cm (All-Mtn)`;
+                    else if (s.stile === 'SA') lenText = `${alt - 10} – ${alt - 5} cm (Skialp)`;
+                    else if (s.stile === 'PK') lenText = `${alt - 10} – ${alt - 5} cm (Park)`;
+                    else lenText = `${alt - 10} cm (Race Carving)`;
+
+                    const isPro = (s.livello === '3+');
+                    skiHtml = `
+                        <div class="big-title">${isPro ? 'DIAMANTE & PLATINO (Liv. 3+ Esperto)' : 'TOP & PLATINO (Liv. 3 Avanzato)'}</div>
+                        ${!isPro ? `
+                            <div class="tier-box">
+                                <div class="tier-header">
+                                    <strong>TOP</strong>
+                                    <span class="badge badge-planibel">SL/GS datati al Planibel</span>
+                                </div>
+                                <p class="sub-text">Primo livello avanzato in solo legno, più gestibile.</p>
+                            </div>
+                        ` : ''}
+                        <div class="tier-box">
+                            <div class="tier-header">
+                                <strong>PLATINO</strong>
+                                <span class="badge badge-platino">Express + sel. Planibel</span>
+                                <span class="badge badge-warn">Non assicurabile</span>
+                            </div>
+                            <p class="sub-text">Struttura solida con titanal/carbonio e tecnologie anti-vibrazione.</p>
+                        </div>
+                        <div class="tier-box" style="${isPro ? 'border-color: var(--accent);' : ''}">
+                            <div class="tier-header">
+                                <strong>DIAMANTE</strong>
+                                <span class="badge badge-express">Solo Express</span>
+                                <span class="badge badge-warn">Non assicurabile</span>
+                            </div>
+                            <p class="sub-text">Altissimo livello / racing / anteprime da febbraio. Valutare tecnica e forma fisica reali.</p>
+                        </div>
+                    `;
+
+                    const baseTiers = isPro ? ['DIAMANTE', 'PLATINO'] : ['TOP', 'PLATINO', 'DIAMANTE'];
+                    const tiers = ['AM', 'FR', 'PK', 'SA'].includes(s.stile) ? [...baseTiers, 'SPECIALTY'] : baseTiers;
+                    models = filterSkiModels(tiers, [s.stile], isDonna);
+                }
+
+                if (models.length > 0) {
+                    skiHtml += `
+                        <div class="model-list">
+                            ${models.map(m => `
+                                <div class="model-item ${m.women ? 'women' : ''}">
+                                    <div class="model-top">
+                                        <div class="model-name"><span class="brand-accent">${m.brand}</span> ${m.name}</div>
+                                        <span class="badge ${m.tier === 'DIAMANTE' ? 'badge-accent' : 'badge-cyan'}">${m.tier === 'SPECIALTY' ? s.stile : m.tier}</span>
+                                    </div>
+                                    <div class="badges-row">
+                                        ${m.badges.map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join('')}
+                                        ${m.women ? '<span class="badge badge-pink">Linea Donna</span>' : ''}
+                                    </div>
+                                    <p class="model-note">${m.note}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                document.getElementById('sci-len-badge').textContent = lenText;
+                document.getElementById('sci-ski-out').innerHTML = skiHtml;
+            }
+
+            // =========================================================================
+            // 4. LOGICA & RENDER SCHEDA SNOWBOARD
+            // =========================================================================
+            function renderSnow() {
+                const s = state.sb;
+                const eta = clamp(parseInt(s.eta, 10) || 25, 4, 99);
+                const alt = clamp(parseInt(s.altezza, 10) || 175, 90, 210);
+                const mp = parseFloat(s.mp) || 26.5;
+                const mpKey = mp.toFixed(1);
+
+                const minLen = alt - 20;
+                const maxLen = alt - 15;
+                const isJunior = (alt <= 148 || mp <= 22.5 || eta < 12);
+                const isSplit = (s.stile === 'SPLIT');
+                const isTopBoard = !isJunior && !isSplit && (s.livello === '3' || s.stile === 'PARK' || s.stile === 'FR');
+                const needsWide = (!isJunior && maxLen >= 150 && mp >= 28.5);
+
+                // AVVISI SNOWBOARD
+                const alerts = [];
+                if (isSplit) {
+                    alerts.push({
+                        cls: 'alert-orange',
+                        title: '⚠️ Splitboard: Solo Express & Kit Valanga OBBLIGATORIO',
+                        text: 'ARTVA (sempre a contatto col corpo sotto almeno uno strato), pala e sonda obbligatori. Consegnare con pelli di foca e attacchi dedicati.'
+                    });
+                }
+                if (needsWide) {
+                    alerts.push({
+                        cls: 'alert-amber',
+                        title: '⚠️ SCEGLI TAVOLA WIDE (W)',
+                        text: `Tavola ≥ 150 cm con piede ${mpKey} MP: cerca la W vicino alla misura per evitare che punte e talloni sporgano.`
+                    });
+                }
+                if (isTopBoard && s.livello === '1') {
+                    alerts.push({
+                        cls: 'alert-amber',
+                        title: '⚠️ Attenzione Livello',
+                        text: 'Le tavole TOP (Park / Freeride) hanno flex più alti e sono pensate per rider intermedi/avanzati.'
+                    });
+                }
+                document.getElementById('sb-alerts').innerHTML = alerts.map(a =>
+                    `<div class="alert ${a.cls}"><strong>${a.title}</strong>${a.text}</div>`
+                ).join('');
+
+                // 1) SCARPONE, COLORE ATTACCO & ANGOLI
+                let bootCat = '', bindLabel = '', bindCls = '';
+                if (mp <= 22.5) {
+                    bootCat = 'Scarpone Soft JUNIOR (17–22.5 MP)';
+                    bindLabel = 'ATTACCHI VERDI (≤ 22.5 MP)';
+                    bindCls = 'bind-verde';
+                } else if (mp <= 26.5) {
+                    bootCat = 'Scarpone Soft ADULTO (22.5–32 MP)';
+                    bindLabel = 'ATTACCHI ARANCIONI (23.0–26.5 MP)';
+                    bindCls = 'bind-arancione';
+                } else {
+                    bootCat = 'Scarpone Soft ADULTO (22.5–32 MP)';
+                    bindLabel = 'ATTACCHI BLU (≥ 27.0 MP)';
+                    bindCls = 'bind-blu';
+                }
+
+                const stepNote = isTopBoard ? 'regolazione ogni 3° su attacchi TOP' : 'variazione minima 5° su attacchi standard';
+                let angleText = '';
+                if (s.stance === 'REG') {
+                    angleText = `Direzionale: REGULAR (piede SINISTRO avanti) · Twin-tip: +15° / -15° (${stepNote}).`;
+                } else if (s.stance === 'GOOFY') {
+                    angleText = `Direzionale: GOOFY (piede DESTRO avanti) · Twin-tip: +15° / -15° (${stepNote}).`;
+                } else {
+                    angleText = `Twin-tip / Non so: +15° / -15° (${stepNote}).`;
+                }
+
+                document.getElementById('sb-boot-badge').textContent = `${mpKey} MP`;
+                let sbBootHtml = `
+                    <div class="big-title">${bootCat}</div>
+                    <div class="badges-row" style="margin-top:8px;">
+                        <span class="badge ${bindCls}" style="font-size:0.82rem;padding:6px 10px;">${bindLabel}</span>
+                    </div>
+                    <div class="tier-box" style="margin-top:12px;">
+                        <div class="label">Angoli &amp; Orientamento</div>
+                        <div style="font-size:0.85rem;font-weight:800;margin-top:4px;color:var(--accent);">${angleText}</div>
+                    </div>
+                `;
+                if (isTopBoard) {
+                    sbBootHtml += `
+                        <div class="highlight-box">
+                            <strong>Montaggio Obbligatorio Tavola TOP:</strong> montare <strong>SOLO attacchi TOP/PRO</strong> (Arancioni o Blu, spoiler rigido, regolazione ogni 3°).
+                        </div>
+                    `;
+                }
+                document.getElementById('sb-boot-out').innerHTML = sbBootHtml;
+
+                // 2) TAVOLA & LUNGHEZZA
+                const lenBadge = isJunior
+                    ? `${clamp(minLen, 90, 130)} – ${clamp(maxLen, 90, 130)} cm`
+                    : `${clamp(minLen, 140, 175)} – ${clamp(maxLen, 140, 175)} cm`;
+
+                let boardTitle = '', boardBadges = '', boardBody = '';
+
+                if (isSplit) {
+                    boardTitle = 'SPLITBOARD — Capita The Navigator Split';
+                    boardBadges = '<span class="badge badge-express">Solo Express</span><span class="badge badge-warn">Kit Valanga Obbligatorio</span>';
+                    boardBody = '<p class="sub-text" style="margin-top:8px;">Tavola da alpinismo divisibile in due con pelli di foca e attacchi dedicati.</p>';
+                } else if (isJunior) {
+                    boardTitle = 'SNOWBOARD JUNIOR (90–130 cm)';
+                    boardBadges = '<span class="badge badge-all">Tutte le sedi</span>';
+                    boardBody = '<p class="sub-text" style="margin-top:8px;">Altezza ≤ 148 cm o MP ≤ 22.5. Lunghezza -15 / -20 cm.</p>';
+                } else if (isTopBoard) {
+                    boardTitle = 'SNOWBOARD TOP (Capita)';
+                    boardBadges = '<span class="badge badge-platino">Express + sel. Planibel</span>';
+                    if (needsWide) boardBadges += '<span class="badge badge-warn">Versione WIDE (W)</span>';
+                    const filteredCapita = CAPITA_MODELS.filter(m => m.styles.includes(s.stile));
+                    boardBody = `
+                        <p class="sub-text" style="margin-top:8px;">Modelli Capita filtrati per stile (sulle direzionali orientare gli attacchi in base a Regular/Goofy):</p>
+                        <div class="model-list">
+                            ${filteredCapita.map(m => `
+                                <div class="model-item">
+                                    <div class="model-top">
+                                        <div class="model-name"><span class="brand-accent">${m.name}</span></div>
+                                        <span class="badge badge-cyan">${m.spec}</span>
+                                    </div>
+                                    <p class="model-note">${m.note}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    boardTitle = 'SNOWBOARD STANDARD (140–175 cm)';
+                    boardBadges = '<span class="badge badge-all">Tutte le sedi</span>';
+                    if (needsWide) boardBadges += '<span class="badge badge-warn">Versione WIDE (W)</span>';
+                    boardBody = '<p class="sub-text" style="margin-top:8px;">Adatto a tutti i livelli (-15 / -20 cm). Tendenzialmente twin-tip (+15° / -15°).</p>';
+                }
+
+                document.getElementById('sb-len-badge').textContent = lenBadge;
+                document.getElementById('sb-board-out').innerHTML = `
+                    <div class="big-title">${boardTitle}</div>
+                    <div class="badges-row">${boardBadges}</div>
+                    ${boardBody}
+                `;
+            }
+
+            // =========================================================================
+            // 6. EVENTI, SINCRONIZZAZIONE BIDIREZIONALE & RESET
+            // =========================================================================
+            function switchTab(tab) {
+                state.tab = tab;
+                document.getElementById('tab-sci').classList.toggle('active', tab === 'sci');
+                document.getElementById('tab-snow').classList.toggle('active', tab === 'snow');
+                document.getElementById('view-sci').classList.toggle('hidden', tab !== 'sci');
+                document.getElementById('view-snow').classList.toggle('hidden', tab !== 'snow');
+            }
+
+            function init() {
+                const sciMp = document.getElementById('sci-mp');
+                const sbMp = document.getElementById('sb-mp');
+
+                // Popola solo Mondo Point (step 0.5)
+                populateMpSelector(sciMp, 14.0, 34.0, state.sci.mp);
+                populateMpSelector(sbMp, 17.0, 32.0, state.sb.mp);
+
+                // Tab switch
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.addEventListener('click', () => switchTab(b.dataset.tab));
+                });
+
+                // Input SCI
+                sciMp.addEventListener('change', e => { state.sci.mp = e.target.value; renderSci(); });
+                document.getElementById('sci-eta').addEventListener('input', e => { state.sci.eta = e.target.value; renderSci(); });
+                document.getElementById('sci-altezza').addEventListener('input', e => { state.sci.altezza = e.target.value; renderSci(); });
+                document.getElementById('sci-stile').addEventListener('change', e => { state.sci.stile = e.target.value; renderSci(); });
+                document.getElementById('sci-hf').addEventListener('change', e => { state.sci.hf = e.target.checked; renderSci(); });
+
+                document.querySelectorAll('.sci-sesso-btn').forEach(b => {
+                    b.addEventListener('click', () => {
+                        state.sci.sesso = b.dataset.val;
+                        document.querySelectorAll('.sci-sesso-btn').forEach(x => x.classList.toggle('active', x === b));
+                        renderSci();
+                    });
+                });
+
+                document.querySelectorAll('.sci-liv-btn').forEach(b => {
+                    b.addEventListener('click', () => {
+                        state.sci.livello = b.dataset.val;
+                        document.querySelectorAll('.sci-liv-btn').forEach(x => x.classList.toggle('active', x === b));
+                        renderSci();
+                    });
+                });
+
+                // Input SNOWBOARD
+                sbMp.addEventListener('change', e => { state.sb.mp = e.target.value; renderSnow(); });
+                document.getElementById('sb-eta').addEventListener('input', e => { state.sb.eta = e.target.value; renderSnow(); });
+                document.getElementById('sb-altezza').addEventListener('input', e => { state.sb.altezza = e.target.value; renderSnow(); });
+                document.getElementById('sb-stile').addEventListener('change', e => { state.sb.stile = e.target.value; renderSnow(); });
+                document.getElementById('sb-stance').addEventListener('change', e => { state.sb.stance = e.target.value; renderSnow(); });
+
+                document.querySelectorAll('.sb-liv-btn').forEach(b => {
+                    b.addEventListener('click', () => {
+                        state.sb.livello = b.dataset.val;
+                        document.querySelectorAll('.sb-liv-btn').forEach(x => x.classList.toggle('active', x === b));
+                        renderSnow();
+                    });
+                });
+
+                // Pulsante Reset rapido
+                document.getElementById('btn-reset').addEventListener('click', () => {
+                    if (state.tab === 'sci') {
+                        state.sci = { eta: 30, altezza: 175, mp: '26.5', livello: '2', sesso: 'Uomo', stile: 'RC', hf: false };
+                        document.getElementById('sci-eta').value = 30;
+                        document.getElementById('sci-altezza').value = 175;
+                        sciMp.value = '26.5';
+                        document.getElementById('sci-stile').value = 'RC';
+                        document.getElementById('sci-hf').checked = false;
+                        document.querySelectorAll('.sci-sesso-btn').forEach(x => x.classList.toggle('active', x.dataset.val === 'Uomo'));
+                        document.querySelectorAll('.sci-liv-btn').forEach(x => x.classList.toggle('active', x.dataset.val === '2'));
+                        renderSci();
+                    } else {
+                        state.sb = { eta: 25, altezza: 175, mp: '26.5', livello: '2', stile: 'ALL', stance: 'TWIN' };
+                        document.getElementById('sb-eta').value = 25;
+                        document.getElementById('sb-altezza').value = 175;
+                        sbMp.value = '26.5';
+                        document.getElementById('sb-stile').value = 'ALL';
+                        document.getElementById('sb-stance').value = 'TWIN';
+                        document.querySelectorAll('.sb-liv-btn').forEach(x => x.classList.toggle('active', x.dataset.val === '2'));
+                        renderSnow();
+                    }
+                });
+
+                renderSci();
+                renderSnow();
+            }
+
+            try { init(); } catch (err) { console.error(err); }
+        })();
+    </script>
+</body>
+</html>
